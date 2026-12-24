@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexaHome Living — AI Chatbot Demo (Sample) | Saad Solutions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#07162e;color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 36px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #C9A227;padding-bottom:16px}
+.logo{font-size:28px;font-weight:800}.logo span{color:#C9A227}.badge{background:#C9A227;color:#0B1F3A;font-weight:700;padding:7px 12px;border-radius:20px;font-size:13px}
+main{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;padding-top:30px}
+h1{font-size:46px;line-height:1.08;margin:8px 0 16px}h1 span{color:#C9A227}
+p.lead{color:#d7e1f2;font-size:18px;line-height:1.55}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.card{background:#0B1F3A;border:1px solid #274a7d;border-top:3px solid #C9A227;border-radius:12px;padding:16px}
+.card b{font-size:16px}.card p{color:#c7d4ea;font-size:14px;line-height:1.45;margin:7px 0 0}
+.note{margin-top:20px;background:#10294d;border-left:4px solid #C9A227;padding:13px 15px;color:#e8eefb;font-size:14px;line-height:1.5;border-radius:6px}
+#leadPanel{margin-top:16px;background:#fff;color:#0B1F3A;border-radius:12px;padding:15px 17px}
+#leadPanel h3{margin:0 0 8px;font-size:16px}#leadPanel div{font-size:14px;color:#33475f;line-height:1.5}
+.chat{background:#fff;color:#17263d;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4);display:flex;flex-direction:column;height:660px}
+.chathead{background:#0B1F3A;color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:50%;background:#C9A227;color:#0B1F3A;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:19px}
+.chathead b{font-size:17px}.chathead small{display:block;color:#bcd0ef;margin-top:2px}.dot{color:#3ddc84}
+#msgs{flex:1;overflow-y:auto;padding:16px;background:#eef2f8;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:11px 13px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-line}
+.bot{background:#fff;border:1px solid #d8e0ee;align-self:flex-start;border-bottom-left-radius:4px}
+.user{background:#0B1F3A;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.typing{align-self:flex-start;background:#fff;border:1px solid #d8e0ee;border-radius:14px;padding:11px 14px;color:#68798f;font-size:14px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#eef2f8;border-top:1px solid #dbe3f0}
+.quick button{border:1.5px solid #C9A227;background:#fff;color:#0B1F3A;font-weight:700;border-radius:18px;padding:7px 12px;cursor:pointer;font-size:13px}
+.quick button:hover{background:#C9A227}
+.leadform{background:#fff8e1;border:1px solid #e5cf7a;border-radius:12px;padding:13px;align-self:stretch}
+.leadform b{font-size:14px}.leadform input{width:100%;padding:9px 10px;margin-top:8px;border:1px solid #c9d3e4;border-radius:8px;font-size:14px}
+.leadform button{width:100%;margin-top:9px;background:#C9A227;border:0;color:#0B1F3A;font-weight:800;padding:10px;border-radius:8px;cursor:pointer}
+.inputrow{display:flex;gap:9px;padding:13px;background:#fff;border-top:1px solid #dbe3f0}
+.inputrow input{flex:1;padding:12px;border:1.5px solid #c9d3e4;border-radius:10px;font-size:15px}
+.inputrow button{background:#0B1F3A;color:#fff;border:0;border-radius:10px;padding:0 20px;font-weight:700;cursor:pointer}
+footer{color:#93a9c9;font-size:13px;padding:18px 0 4px;text-align:center}
+@media(max-width:820px){main{grid-template-columns:1fr}h1{font-size:34px}.chat{height:600px}}
+</style></head><body><div class="wrap">
+<header><div class="logo">Nexa<span>Home</span> Living</div><div class="badge">SAMPLE / CONCEPT DEMO</div></header>
+<main>
+<section>
+<p style="color:#C9A227;font-weight:700;letter-spacing:2px;margin:0">AI CUSTOMER SUPPORT ASSISTANT</p>
+<h1>Answers in seconds.<br><span>Leads captured</span> while you sleep.</h1>
+<p class="lead">Try the live chat demo for NexaHome Living, a fictional home &amp; living store. Ask about shipping, returns, products — or check a sample order with code <b style="color:#fff">NX-1042</b>.</p>
+<div class="cards">
+<div class="card"><b>Instant FAQ answers</b><p>Shipping, returns, payment and opening-hours questions answered from your approved content.</p></div>
+<div class="card"><b>Order-status lookup</b><p>Customers check an order code in chat instead of waiting for an email reply.</p></div>
+<div class="card"><b>Lead capture in chat</b><p>Name and email collected inside the conversation and saved for follow-up.</p></div>
+<div class="card"><b>Human handoff</b><p>Anything the bot cannot answer is passed to your team with the conversation context.</p></div>
+</div>
+<div class="note"><b>Honest demo note:</b> this sample uses rule-based keyword matching with sample responses so it runs anywhere with no API key. A live client build connects the ChatGPT / OpenAI API for natural answers and WhatsApp Business for messaging.</div>
+<div id="leadPanel"><h3>Demo lead panel <span style="color:#8a6d00">(saved in this browser only)</span></h3><div id="leadList">No leads captured yet — use “Get a callback” in the chat.</div></div>
+</section>
+<section class="chat" aria-label="Chat demo">
+<div class="chathead"><div class="avatar">N</div><div><b>Nexa Assistant</b><small><span class="dot">●</span> Online · replies instantly · sample demo</small></div></div>
+<div id="msgs"></div>
+<div class="quick" id="quick"></div>
+<div class="inputrow"><input id="inp" placeholder="Type your question… e.g. Where is order NX-1042?" aria-label="Chat message"><button id="send">Send</button></div>
+</section>
+</main>
+<footer>Sample / concept project by Saad Solutions · NexaHome Living and all orders are fictional · No real customer data is collected</footer>
+</div>
+<script>
+const msgs=document.getElementById('msgs'),inp=document.getElementById('inp');
+const ORDERS={'NX-1042':'Order NX-1042 (sample): Shipped ✓\nCarrier: Demo Express · Expected delivery: in 2 working days.\nItems: 1 × Aurora Table Lamp.','NX-2087':'Order NX-2087 (sample): Being packed ✓\nIt leaves our warehouse within 24 hours; you will get a message when it ships.'};
+const INTENTS=[
+{k:['ship','deliver','delivery','arrive'],r:'We deliver nationwide in 2–4 working days (sample policy). Delivery is free on orders over $75, otherwise $6.95. Want me to check a sample order? Try code NX-1042.'},
+{k:['return','refund','exchange'],r:'Returns are easy (sample policy): 30 days, unused items, prepaid label emailed to you. Refunds land 3–5 working days after we receive the item.'},
+{k:['lamp','product','sofa','chair','table','buy','recommend'],r:'Popular right now (sample catalogue): Aurora Table Lamp — $49, Oslo Lounge Chair — $249, and the Haven 3-Seater Sofa — $899. Tell me a room or budget and I will narrow it down.'},
+{k:['price','cost','discount','offer','sale'],r:'Current sample offer: 15% off lighting with code GLOW15. Prices shown in this demo are fictional.'},
+{k:['pay','payment','card','cod','cash'],r:'We accept cards, PayPal and cash on delivery in selected areas (sample policy). All payments are processed securely at checkout.'},
+{k:['hour','open','close','when'],r:'Our sample store hours: Mon–Sat 9am–9pm, Sun 10am–6pm. This chat assistant, however, answers 24/7.'},
+{k:['human','agent','person','support','help me'],r:'Of course — connecting you to a human teammate (demo handoff). In a live build, your team receives this full conversation in their inbox or WhatsApp. Meanwhile, leave your email via “Get a callback” and we will reply first.'},
+{k:['hello','hi','hey','salam'],r:'Hello! Welcome to NexaHome Living (sample store). Ask me about shipping, returns, products, or type an order code like NX-1042.'},
+{k:['thank','thanks','great'],r:'You are welcome! Anything else — shipping, returns, or a product recommendation?'}];
+const QUICK=['Shipping info','Returns & refunds','Where is order NX-1042?','Product help','Get a callback','Talk to a human'];
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function reply(text){
+ const t=document.createElement('div');t.className='typing';t.textContent='Nexa Assistant is typing…';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+ setTimeout(()=>{t.remove();
+  const low=text.toLowerCase();
+  const code=(text.toUpperCase().match(/NX-\d{4}/)||[])[0];
+  if(low.includes('callback')||low.includes('lead')||low.includes('contact me'))return leadForm();
+  if(code){add(ORDERS[code]||('I could not find order '+code+' in this sample data. Try NX-1042 or NX-2087, or tap “Talk to a human”.'),'bot');return;}
+  if(low.includes('order')||low.includes('where is')){add('Sure — please type your order code (sample codes: NX-1042 or NX-2087) and I will look it up instantly.','bot');return;}
+  for(const i of INTENTS){if(i.k.some(w=>low.includes(w))){add(i.r,'bot');return;}}
+  add('I want to get that right, and it is outside my sample answers. In a live build I would answer from your website content using the ChatGPT / OpenAI API — or hand you to a human teammate with this conversation attached. Try “Shipping info”, “Returns”, or an order code like NX-1042.','bot');
+ },650);}
+function leadForm(){
+ const f=document.createElement('div');f.className='leadform';
+ f.innerHTML='<b>Get a callback (demo lead capture)</b><input id="ln" placeholder="Your name"><input id="le" placeholder="Your email" type="email"><button id="ls">Save & request callback</button>';
+ msgs.appendChild(f);msgs.scrollTop=msgs.scrollHeight;
+ f.querySelector('#ls').onclick=()=>{
+  const name=f.querySelector('#ln').value.trim(),email=f.querySelector('#le').value.trim();
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){add('Please add your name and a valid email so we can reach you.','bot');return;}
+  const leads=JSON.parse(localStorage.getItem('nexa_demo_leads')||'[]');
+  leads.push({name,email,at:new Date().toISOString(),source:'chatbot-demo'});
+  localStorage.setItem('nexa_demo_leads',JSON.stringify(leads));renderLeads();
+  add('Thanks, '+name+'! Your callback request is saved in this demo panel (browser localStorage only). In a live build it would go straight to your CRM, email or WhatsApp.','bot');};}
+function renderLeads(){
+ const leads=JSON.parse(localStorage.getItem('nexa_demo_leads')||'[]');
+ document.getElementById('leadList').innerHTML=leads.length?leads.map(l=>'• <b>'+l.name.replace(/</g,'&lt;')+'</b> — '+l.email.replace(/</g,'&lt;')+' <span style="color:#8a6d00">(demo lead)</span>').join('<br>'):'No leads captured yet — use “Get a callback” in the chat.';}
+function send(text){const v=(text||inp.value).trim();if(!v)return;add(v,'user');inp.value='';reply(v);}
+document.getElementById('send').onclick=()=>send();
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+const q=document.getElementById('quick');
+QUICK.forEach(label=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>send(label);q.appendChild(b);});
+renderLeads();
+add('Hello! I am the Nexa Assistant for NexaHome Living, a fictional sample store. Ask about shipping, returns or products — or check sample order NX-1042.','bot');
+if(new URLSearchParams(location.search).has('demo')){
+ setTimeout(()=>{add('Where is order NX-1042?','user');},150);
+ setTimeout(()=>{add(ORDERS['NX-1042'],'bot');},450);
+ setTimeout(()=>{add('And what is your returns policy?','user');},750);
+ setTimeout(()=>{add(INTENTS[1].r,'bot');
+   localStorage.setItem('nexa_demo_leads',JSON.stringify([{name:'Demo Visitor',email:'visitor@example.com',source:'chatbot-demo'}]));renderLeads();},1050);
+}
+</script></body></html>
